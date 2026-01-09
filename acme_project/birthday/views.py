@@ -4,7 +4,10 @@ from .forms import BirthdayForm
 
 
 def birthday(request):
-    form = BirthdayForm()
+    form = BirthdayForm(request.GET or None)
+
+    if form.is_valid():
+        pass
 
     context = {'form': form}
 
