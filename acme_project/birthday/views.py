@@ -14,5 +14,6 @@ def birthday(request):
             form.cleaned_data['birthday']
         )
         context.update({'birthday_countdown': birthday_countdown})
+        form.save()
 
     return render(request, 'birthday/birthday.html', context)
