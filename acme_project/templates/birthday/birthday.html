@@ -14,8 +14,10 @@ fi
         {% bootstrap_button content="Отправить" button_type="submit" %}
       </form>
     </div>
-    {% with data=request.POST %}
+    {% with data=form.instance %}
       {% if form.is_valid %}
+        ID новой записи в БД: {{ data.id }}
+        <hr>
         <h2>Привет, {{ data.first_name }} {{ data.last_name }}</h2>
         {% if birthday_countdown == 0 %}
           С днём рождения!
