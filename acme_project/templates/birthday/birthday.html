@@ -1,19 +1,20 @@
 {% extends "base.html" %}
 
 {% load django_bootstrap5 %}
-
+fi
 {% block content %}
   <div class="card col-4">
     <div class="card-header">
       Калькулятор ожидания дня рождения
     </div>
     <div class="card-body">
-      <form>
+      <form method="post">
+        {% csrf_token %}
         {% bootstrap_form form %}
         {% bootstrap_button content="Отправить" button_type="submit" %}
       </form>
     </div>
-    {% with data=request.GET %}
+    {% with data=request.POST %}
       {% if form.is_valid %}
         <h2>Привет, {{ data.first_name }} {{ data.last_name }}</h2>
         {% if birthday_countdown == 0 %}
