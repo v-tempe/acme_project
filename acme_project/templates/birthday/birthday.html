@@ -6,6 +6,8 @@
   {% with data=form.instance %}
     {% if '/edit/' in request.path %}
       <h1>Редактировать запись {{ data.pk }}</h1>
+    {% elif "/delete/" in request.path %}
+      <h1>Удалить запись {{ data.pk }}</h1>
     {% else %}
       <h1>Создать запись</h1>
     {% endif %}
@@ -16,7 +18,14 @@
       <div class="card-body">
         <form method="post">
           {% csrf_token %}
-          {% bootstrap_form form %}
+          {% if '/delete/' in request.path %}
+            <div>
+              <p>{{ data.first_name }} {{ data.last_name }}</p>
+              <p>{{ data.birthday }}</p>
+            </div>
+          {% else %}
+            {% bootstrap_form form %}
+          {% endif %}
           {% bootstrap_button content="Отправить" button_type="submit" %}
         </form>
       </div>
