@@ -15,3 +15,11 @@ class Birthday(models.Model):
 
     def __str__(self):
         return f'{self.first_name} {self.last_name} - {self.birthday}'
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(
+                fields=('first_name', 'last_name', 'birthday'),
+                name='Unique person constraint',
+            ),
+        )
