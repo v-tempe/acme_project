@@ -12,6 +12,7 @@ class Birthday(models.Model):
         'Дата рождения',
         validators=(real_age,),
     )
+    image = models.ImageField('Фото', blank=True)
 
     def __str__(self):
         return f'{self.first_name} {self.last_name} - {self.birthday}'
