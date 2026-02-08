@@ -1,5 +1,6 @@
 from django.core.paginator import Paginator
 from django.shortcuts import render, get_object_or_404, redirect
+from django.views.generic import ListView
 
 from .forms import BirthdayForm
 from .models import Birthday
@@ -29,18 +30,10 @@ def birthday(request, pk=None):
     return render(request, 'birthday/birthday.html', context)
 
 
-def birthday_list(request):
-    birthdays = Birthday.objects.order_by('id')
-
-    paginator = Paginator(birthdays, 10)
-
-    page_number = request.GET.get('page')
-
-    page_obj = paginator.get_page(page_number)
-
-    context = {'page_obj': page_obj}
-
-    return render(request, 'birthday/birthday_list.html', context)
+class BirthdayListView(ListView):
+    model = Birthday
+    ordering = 'id'
+    paginate_by = 10
 
 
 def delete_birthday(request, pk):
