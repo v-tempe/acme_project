@@ -29,5 +29,4 @@ class BirthdayListView(ListView):
 
 class BirthdayDeleteView(DeleteView):
     model = Birthday
-    template_name = 'birthday/birthday.html'
     success_url = reverse_lazy('birthday:list')
