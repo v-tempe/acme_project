@@ -1,5 +1,7 @@
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView, UpdateView, DeleteView
+from django.views.generic import (
+    CreateView, ListView, UpdateView, DeleteView, DetailView
+)
 
 from .forms import BirthdayForm
 from .models import Birthday
@@ -26,3 +28,7 @@ class BirthdayUpdateView(BirthdayMixin, UpdateView):
 
 class BirthdayDeleteView(BirthdayMixin, DeleteView):
     pass
+
+
+class BirthdayDetailView(BirthdayMixin, DetailView):
+    model = Birthday
